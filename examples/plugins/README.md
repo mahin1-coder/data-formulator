@@ -45,6 +45,29 @@ INFO ... Plugin loader 'sqlite' registered from sqlite_data_loader.py
 INFO ... Plugin scan complete: 1 registered, 0 failed (dir=..., reason=WORKSPACE_BACKEND=local)
 ```
 
+### Public Hugging Face datasets
+
+To add the [Hugging Face example](huggingface_data_loader.py) to the
+connector catalog, copy `huggingface_data_loader.py` in step 2 and restart
+Data Formulator. The plugin uses the app's existing Python dependencies.
+
+1. Add a **Hugging Face Datasets** connection with the public dataset
+   ID `scikit-learn/iris`. No account or token is needed.
+2. Open `default/train` and preview the data. The two parts of the table
+   name identify the configuration and split.
+3. Select `Id` and `Species` and load the first 10 rows. Refreshing the
+   imported table repeats the same selection against the current split.
+
+The plugin reads [public Dataset Viewer rows](https://huggingface.co/docs/dataset-viewer/rows)
+in source order, up to 100 per request. It supports splits with public
+Parquet exports. Without a row limit, the plugin imports the entire split
+or asks you to choose at most 1,000 rows if the split is larger.
+It downloads all columns and applies your selection locally. Truncated
+cells in selected columns, incomplete pages or responses over 4 MiB per
+page stop the import. You can exclude columns containing truncated cells.
+Apply filters and sorting after import. The separate Hugging Face tool
+pack supports dataset search and signed-in workflows.
+
 ### Plugin directory resolution order
 
 | Precedence | Source                                    | Default                       |
